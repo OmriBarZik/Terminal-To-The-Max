@@ -12,7 +12,7 @@ Every tool from the **Terminal To The Max** lecture, with how to install and use
 - [k9s](#k9s)
 - [Python versions](#python-versions)
 - [Modern CLI tools](#modern-cli-tools)
-- [Bonus: the dancing parrot](#bonus-the-dancing-parrot)
+- [Bonus: terminal animations](#bonus-terminal-animations)
 
 ## Installations
 
@@ -337,11 +337,17 @@ Powerlevel10k's `pyenv` and `virtualenv` segments show which Python is active.
 brew install bat eza zoxide ripgrep fzf
 ```
 
-## Bonus: the dancing parrot
+## Bonus: terminal animations
 
 ```bash
-curl parrot.live   # ctrl+c to stop the party
+curl parrot.live          # the dancing parrot, ctrl+c to stop the party
+curl ascii.live/donut     # ascii.live: 90+ animations from the same author
+curl ascii.live/nyan
+curl ascii.live/matrix
 ```
+
+The full list of [ascii.live](https://github.com/hugomd/ascii-live) animations is in its
+`frames/frames.go`: try `dino`, `rocket`, `earth`, `dvd` and more.
 
 ## Presenting this talk
 

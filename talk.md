@@ -653,6 +653,9 @@ One more thing 🦜
 
 ```bash
 curl parrot.live
+curl ascii.live/donut
+curl ascii.live/nyan
+curl ascii.live/matrix
 ```
 
 Try it after the talk.
@@ -660,6 +663,8 @@ Try it after the talk.
 <!--
 speaker_note: |
   The dancing parrot from the original talk. Don't run it now, or we'll be here all night. ctrl-c stops the party.
+  ascii.live is the follow-up from the same author: over 90 curl animations in one place.
+  Swap the name at the end: donut, nyan, matrix, dino, rocket. And yes, "rick" does exactly what you think.
 -->
 
 <!-- end_slide -->
