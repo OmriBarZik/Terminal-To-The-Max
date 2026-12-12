@@ -8,6 +8,7 @@ The talk itself runs inside the terminal: it's one Markdown file rendered by
 
 - [Repository layout](#repository-layout)
 - [Run the presentation](#run-the-presentation)
+- [Live demo](#live-demo)
 - [Installations](#installations)
   - [Terminals](#terminals)
   - [Zsh](#zsh)
@@ -24,9 +25,11 @@ The talk itself runs inside the terminal: it's one Markdown file rendered by
 
 ```
 .
-├── talk.md            # the presentation (35 slides, speaker notes inside)
+├── talk.md            # the presentation (34 slides, speaker notes inside)
 ├── config.yaml        # presenterm settings: image protocol, transitions, speaker notes
 ├── images/            # slide images
+├── demo/
+│   └── setup.sh       # builds the playground folder for the live demo
 ├── tools/
 │   └── make_images.py # regenerates the images (Python + Pillow)
 └── README.md          # this cheat sheet
@@ -49,7 +52,7 @@ presenterm -c config.yaml -l talk.md
 
 Keys: arrows or space to move, `gg` first slide, `G` last slide, `ctrl+c` to quit.
 
-Check that nothing is cut off at your font size (it passes at 120 × 34 and larger):
+Check that nothing is cut off at your font size (it passes at 100 × 30 and larger):
 
 ```bash
 presenterm -c config.yaml --validate-overflows talk.md
@@ -75,6 +78,30 @@ the `image_protocol` line there.
 pip install pillow
 python3 tools/make_images.py images
 ```
+
+## Live demo
+
+The Oh My Zsh part of the talk is live. The slides are cue cards, and the full script is in the
+speaker notes. Before the talk, build the playground (it only creates a new folder):
+
+```bash
+bash demo/setup.sh        # creates ~/ttm-demo
+cd ~/ttm-demo
+```
+
+It holds the three folders and the `package.json` from the [AutoComplete](#autocomplete) and
+[npm](#npm) examples, plus a small git history for `gst` and `glol`.
+
+What to show, in order:
+
+1. **Autocomplete**: `cd dir⇥`, `cd Cats⇥`, `cd awes⇥⇥`, `npm run ⇥⇥`, `npm run build⇥⇥`
+2. **Aliases**: `..`, `...`, `-`, `2`, `l`, `ll`, `z awes`, then `gst`, `gcb demo`, `gcmsg`, `glol`, `npmst`, `npmt`
+3. **zsh-autosuggestions**: type the start of an earlier command, press `→` to accept the grey text
+4. **zsh-syntax-highlighting**: type `gti` (red), fix it to `git` (green)
+5. **sudo**: run a command that fails, press `Esc` twice
+
+Run step 1 and 2 once before the talk, so `z` and the autosuggestions have history to use.
+`ggp` and `ggl` need a remote, so only mention them.
 
 ## Installations
 

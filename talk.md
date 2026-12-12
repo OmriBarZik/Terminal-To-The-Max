@@ -32,16 +32,17 @@ What's in it for me?
 
 <!-- incremental_lists: true -->
 
-1. **Terminals**: iTerm2, Warp, Ghostty and Kitty
-2. **Oh My Zsh**: plugins that do the boring work for you
-3. **Powerlevel10k**: a prompt that tells you what you need to know
-4. **k9s**: Kubernetes without typing `kubectl` a hundred times
-5. **Python versions**: pyenv, uv and mise
-6. **Bonus**: modern CLI tools, and a parrot
+1. **Terminals**
+2. **Oh My Zsh**, live
+3. **Powerlevel10k**
+4. **k9s**
+5. **Python versions**
+6. **Bonus**
 
 <!--
 speaker_note: |
-  Six stops. No live coding today: everything you see is a real setup you can copy.
+  Six stops: four terminals, Oh My Zsh with a live demo, Powerlevel10k, k9s, Python versions, and a bonus.
+  You don't need to write anything down. Every install step is in the README of the repo, link at the end.
 -->
 
 <!-- end_slide -->
@@ -55,9 +56,7 @@ Terminal vs. shell
 
 ### Terminal 🖥️
 
-A program that opens a window and lets you talk to the shell.
-
-It draws text, colors, fonts and (today) images.
+Draws the window: text, colors, fonts, images.
 
 <!-- column: 1 -->
 
@@ -65,9 +64,7 @@ It draws text, colors, fonts and (today) images.
 
 ### Shell 🐚
 
-A program that exposes the operating system's services to you.
-
-It starts programs, reads and writes files, and runs your scripts.
+Runs your commands and scripts.
 
 <!-- reset_layout -->
 
@@ -93,22 +90,19 @@ So many shells
 
 ### bash
 
-The classic.
-Default on most Linux machines and CI servers.
+The classic
 
 <!-- column: 1 -->
 
 ### fish
 
-The friendly one.
-Great features out of the box, but not bash-compatible.
+The friendly one
 
 <!-- column: 2 -->
 
 ### zsh ⭐
 
-The balance.
-Default on macOS, rich features, bash-friendly.
+The balance
 
 <!-- reset_layout -->
 
@@ -149,20 +143,14 @@ iTerm2: the macOS classic
 
 <!-- incremental_lists: true -->
 
-* Split panes, profiles and hotkey windows
-* **tmux integration**: tmux sessions as native tabs and windows
-* **Triggers**: react to text, for example highlight `ERROR` in red
-* **Shell integration**: jump between commands, see where each one started
-* Inline images with `imgcat`
-
-```bash
-brew install --cask iterm2
-```
+* Split panes and hotkey windows
+* tmux sessions as native tabs
+* Triggers: highlight `ERROR` in red
 
 <!--
 speaker_note: |
-  iTerm2 has been the default "real terminal" on Mac for over a decade.
-  Free, stable, and packed with features most people never open.
+  iTerm2 has been the default "real terminal" on Mac for over a decade. Free, stable, packed with features.
+  Profiles, shell integration to jump between commands, and inline images with imgcat.
 -->
 
 <!-- end_slide -->
@@ -172,21 +160,15 @@ Warp: the modern default
 
 <!-- incremental_lists: true -->
 
-* Output comes in **blocks**: copy, share or search one command's output
-* An input editor that behaves like a code editor
-* **Workflows**: saved, parameterized commands for the team
-* A built-in AI agent
-* Written in Rust, rendered on the GPU
-* Shows images: iTerm2 protocol and Kitty protocol (since March 2025)
-
-```bash
-brew install --cask warp
-```
+* Output in **blocks** you can copy and share
+* An input editor like a code editor
+* Built-in AI agent
 
 <!--
 speaker_note: |
   Warp rethinks the terminal: every command and its output is a block.
-  This deck runs in Warp, which is how you're seeing images right now.
+  Workflows let the team save parameterized commands. It's written in Rust and rendered on the GPU.
+  Since March 2025 it speaks the iTerm2 and Kitty image protocols, which is how you're seeing images right now.
 -->
 
 <!-- end_slide -->
@@ -196,20 +178,15 @@ Ghostty: fast and native
 
 <!-- incremental_lists: true -->
 
-* Built by Mitchell Hashimoto (HashiCorp's co-founder)
-* Written in Zig, rendered on the GPU
-* A **native** UI on each OS: it feels like a Mac app on a Mac
-* Zero config to start, one plain text file when you want more
-* Version 1.4 (Oct 2026): full Kitty graphics protocol support
-
-```bash
-brew install --cask ghostty
-```
+* From Mitchell Hashimoto, written in Zig
+* A **native** UI on each OS
+* Full Kitty graphics since 1.4
 
 <!--
 speaker_note: |
-  Ghostty's goal is to be fast, feature rich and native, without choosing two of three.
-  Version 1.4 added the complete Kitty graphics protocol, animated images included.
+  Built by HashiCorp's co-founder. Its goal is fast, feature rich and native, without choosing two of three.
+  Zero config to start, one plain text file when you want more.
+  Version 1.4 (October 2026) added the complete Kitty graphics protocol, animated images included.
 -->
 
 <!-- end_slide -->
@@ -219,20 +196,14 @@ Kitty: the power user's terminal
 
 <!-- incremental_lists: true -->
 
-* GPU rendered, driven entirely by keyboard and config
-* **Kittens**: small built-in tools
-  * `kitten icat` shows images
-  * `kitten diff` shows side-by-side diffs
-  * `kitten ssh` brings your shell setup to remote machines
-* Created the **Kitty graphics protocol**, which other terminals now adopt
-
-```bash
-brew install --cask kitty
-```
+* Driven by keyboard and config
+* **Kittens**: `icat`, `diff`, `ssh`
+* Created the Kitty graphics protocol
 
 <!--
 speaker_note: |
   Kitty is for people who want to control everything from a config file.
+  Kittens are small built-in tools: icat shows images, diff shows side-by-side diffs, ssh brings your setup to remote machines.
   Its image protocol became the standard others implement: Ghostty, Warp and iTerm2 all speak it.
 -->
 
@@ -261,126 +232,104 @@ speaker_note: |
 Oh My Zsh
 ===
 
-An open-source framework on top of zsh: **themes**, **plugins**, better completion and smarter history.
+A framework on top of zsh: **themes**, **plugins**, smarter completion and history.
 
 <!-- pause -->
 
-### Install in one line
-
 ```bash
-sh -c "$(curl -fsSL \
-  https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+plugins=(git npm kubectl sudo z
+  zsh-autosuggestions zsh-syntax-highlighting)
 ```
 
 <!-- pause -->
 
-### Turn plugins on in `~/.zshrc`
-
-```bash
-plugins=(
-  git kubectl docker
-  sudo copypath extract z
-  history-substring-search colored-man-pages
-  zsh-autosuggestions zsh-syntax-highlighting
-)
-```
+**Let's see it live.** 🎬
 
 <!--
 speaker_note: |
-  Paste one command, five seconds later Oh My Zsh is installed.
-  Everything else is one list in your .zshrc.
+  One install command, then everything is one list in .zshrc. The full list and install steps are in the README.
+  Now switch to the demo terminal. Before the talk: run "bash demo/setup.sh" and "cd ~/ttm-demo".
 -->
 
 <!-- end_slide -->
 
-Plugins that type for you
+Live · Autocomplete
+===
+
+```bash
+cd dir⇥          # case-insensitive
+cd Cats⇥         # matches the middle of a name
+cd awes⇥⇥        # a menu, move with the arrows
+
+npm run ⇥⇥       # every script in package.json
+npm run build⇥⇥  # build, build:server, build:client
+```
+
+<!--
+speaker_note: |
+  In ~/ttm-demo:
+  1. Type "cd dir" and Tab. It completes to Directory1, even though I typed lowercase.
+  2. Type "cd Cats" and Tab. It completes to awesomeCats, from the middle of the name.
+  3. Type "cd awes" and Tab twice. A menu opens with awesomeCats and awesomeStuff. Move with arrows, Enter to pick.
+  4. "npm run" Tab Tab shows all the scripts. "npm run s" Tab Tab shows script1 to 3. "npm run build" Tab Tab shows the three builds.
+-->
+
+<!-- end_slide -->
+
+Live · Aliases
 ===
 
 <!-- column_layout: [1, 1] -->
 
 <!-- column: 0 -->
 
-### git
+### Move around
 
 ```bash
-gst   # git status
-gco   # git checkout
-gcb   # git checkout -b
-gl    # git pull
-gp    # git push
+..   ...   -   2
+l    ll
+z awes
 ```
 
 <!-- column: 1 -->
 
-### kubectl
+### git and npm
 
 ```bash
-k     # kubectl
-kgp   # kubectl get pods
-kl    # kubectl logs
-kaf   # kubectl apply -f
+gst  gcb  gcmsg
+ggp  ggl  glol
+npmst  npmt
 ```
+
+<!-- reset_layout -->
 
 <!--
 speaker_note: |
-  These are all built in. You only add the name to the plugins list.
-  Hundreds of aliases, and you can list them all with "als".
+  Move around: cd into awesomeCats, then ".." goes up one, "..." goes up two. "-" goes back to the last folder, "2" to the one before.
+  "l" is ls -lah, "ll" is ls -lh. "z awes" jumps to the folder I visit most that matches.
+  git: "gst" is status. "gcb demo" creates a branch. "gcmsg 'message'" commits. "glol" shows the log as a graph, feature/cats is there.
+  "ggp" and "ggl" push and pull the current branch. Don't run them here, there's no remote.
+  npm: "npmst" runs npm start, "npmt" runs npm test.
+  "als" lists every alias.
 -->
 
 <!-- end_slide -->
 
-Small, daily wins
+Live · The two must-haves
 ===
 
 <!-- incremental_lists: true -->
 
-* **sudo**: press `Esc` twice to put `sudo` in front of the last command
-* **copypath**: copy the current folder's path
-* **extract**: `extract anything.tar.gz`, whatever the format
-* **z**: `z memeler` jumps to the folder you visit most
-* **aliases**: `als` lists every alias you have
+* **zsh-autosuggestions**: grey ghost text, `→` accepts
+* **zsh-syntax-highlighting**: `gti` red, `git` green
+* **sudo**: `Esc` `Esc`
 
 <!--
 speaker_note: |
-  The sudo one alone saves you from retyping commands every day.
--->
-
-<!-- end_slide -->
-
-Two plugins everyone should have
-===
-
-<!-- column_layout: [1, 1] -->
-
-<!-- column: 0 -->
-
-### zsh-autosuggestions
-
-Grey "ghost text" from your history.
-Press `→` to accept.
-
-<!-- column: 1 -->
-
-### zsh-syntax-highlighting
-
-Commands turn **green** when valid and **red** when not, before you press Enter.
-
-<!-- reset_layout -->
-
-<!-- pause -->
-
-```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-
-git clone https://github.com/zsh-users/zsh-syntax-highlighting \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-```
-
-<!--
-speaker_note: |
-  These two aren't built in, so you clone them once into the custom plugins folder.
-  After that, add them to the plugins list like any other.
+  1. Start typing "npm r". The rest of my last npm command appears in grey. Press right arrow to accept it.
+  2. Type "gti" slowly: it's red, it doesn't exist. Fix it to "git": it turns green. All before I press Enter.
+  3. Run "cat /etc/sudoers", it fails. Press Esc twice: sudo appears at the front. Don't run it, press ctrl-c.
+  The first two plugins aren't built in. You clone them once, the README has the commands.
 -->
 
 <!-- end_slide -->
@@ -409,64 +358,21 @@ Why Powerlevel10k
 
 <!-- incremental_lists: true -->
 
-* **Instant prompt**: your shell is usable before your plugins finish loading
-* **`p10k configure`**: a wizard that builds your prompt by asking questions
-* **Transient prompt**: old prompts shrink, so history stays clean
-* **Show on command**: the Kubernetes segment appears only when you type `kubectl`
-* Very fast, even in huge git repos
+* **Instant prompt**: usable before plugins load
+* **`p10k configure`**: a wizard builds it for you
+* **Show on command**: the cluster appears when you type `kubectl`
 
 <!-- pause -->
 
-> Honest note: the project is feature-complete and in "very limited support" mode.
-> It works great today. Starship is the actively developed alternative.
+> Feature-complete, "very limited support". Starship is the active alternative.
 
 <!--
 speaker_note: |
   In the previous version of this talk I used Starship. I moved to Powerlevel10k for instant prompt and the wizard.
+  Transient prompt shrinks old prompts so history stays clean, and it's fast even in huge repos.
   Be aware the README says it has very limited support now: no new features, most bugs won't be fixed.
   For me it's done, stable software. If you want something actively developed, Starship is still a good pick.
--->
-
-<!-- end_slide -->
-
-Install in three steps
-===
-
-### 1. Get a Nerd Font
-
-Powerlevel10k recommends **MesloLGS NF**.
-
-```bash
-brew install --cask font-meslo-for-powerlevel10k
-```
-
-<!-- pause -->
-
-### 2. Clone the theme
-
-```bash
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
-  "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
-```
-
-<!-- pause -->
-
-### 3. Turn it on and configure
-
-```bash
-# ~/.zshrc
-ZSH_THEME="powerlevel10k/powerlevel10k"
-```
-
-```bash
-exec zsh        # the wizard starts on its own
-p10k configure  # run it again any time
-```
-
-<!--
-speaker_note: |
-  Without a Nerd Font you'll see boxes instead of icons, so the font comes first.
-  Then clone, set ZSH_THEME, restart the shell, and answer the wizard's questions.
+  You need a Nerd Font first, or you'll see boxes instead of icons. The README has the steps.
 -->
 
 <!-- end_slide -->
@@ -474,19 +380,14 @@ speaker_note: |
 Make the prompt work for you
 ===
 
-```bash +line_numbers {1-7|9-10|12-13}
+```bash +line_numbers {1-4|6-7}
 # ~/.p10k.zsh
-typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
-  dir vcs newline prompt_char)
 typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
   status command_execution_time
   node_version pyenv virtualenv kubecontext)
 
 # Show the cluster only when it matters
-typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|kubens|k9s'
-
-# Show Node everywhere, not only in Node projects
-typeset -g POWERLEVEL9K_NODE_VERSION_PROJECT_ONLY=false
+typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|k9s'
 ```
 
 <!--
@@ -508,23 +409,14 @@ speaker_note: |
 k9s: Kubernetes in your terminal
 ===
 
-A full-screen terminal UI that watches your cluster and lets you act on it with single keys.
-
-```bash
-brew install k9s
-k9s                 # current context
-k9s -n payments     # start in a namespace
-k9s --context prod  # pick a cluster
-k9s info            # where the config, skins and logs live
-```
-
-<!-- pause -->
+Watch the cluster live. Act with single keys.
 
 ![image:width:80%](images/k9s.png)
 
 <!--
 speaker_note: |
   k9s is like htop for Kubernetes. It refreshes live, so a crashing pod jumps out at you.
+  "k9s -n payments" starts in a namespace, "k9s --context prod" picks a cluster.
 -->
 
 <!-- end_slide -->
@@ -532,43 +424,19 @@ speaker_note: |
 k9s cheat sheet
 ===
 
-<!-- column_layout: [1, 1] -->
-
-<!-- column: 0 -->
-
-### Move around
-
 | Key | What it does |
 |---|---|
-| `:pods` `:deploy` `:svc` | Jump to a resource |
-| `:ns` | Switch namespace |
-| `:ctx` | Switch cluster |
-| `/text` | Filter the list |
-| `?` | Show all keys |
-
-<!-- column: 1 -->
-
-### Act on a resource
-
-| Key | What it does |
-|---|---|
-| `l` | Logs |
-| `s` | Shell into the container |
-| `d` | Describe |
-| `y` | View YAML |
-| `shift-f` | Port forward |
-| `ctrl-d` | Delete ⚠️ |
-
-<!-- reset_layout -->
-
-<!-- pause -->
-
-**Pro tips:** `:xray deploy` shows a tree of everything a deployment owns, and `:pulses` gives a live dashboard of the cluster.
+| `:pods` `:deploy` | Jump to a resource |
+| `:ctx` `:ns` | Switch cluster or namespace |
+| `/text` | Filter |
+| `l` `s` `d` | Logs, shell, describe |
+| `:xray deploy` | Everything a deployment owns |
 
 <!--
 speaker_note: |
-  Nearly everything is one key. Press question mark any time to see them.
-  And this is why the Powerlevel10k kubecontext segment matters: know where you are before you press ctrl-d.
+  Nearly everything is one key. Press question mark any time to see them all.
+  y shows YAML, shift-f port forwards, ctrl-d deletes, so check where you are first.
+  That's why the Powerlevel10k kubecontext segment matters. ":pulses" gives a live dashboard.
 -->
 
 <!-- end_slide -->
@@ -578,18 +446,14 @@ Make k9s yours
 
 <!-- incremental_lists: true -->
 
-* **Skins**: color themes per cluster, for example **red for prod**
-* **Aliases**: your own shortcuts, like `:dp` for deployments
-* **Plugins**: bind a key to any shell command, like opening a pod's dashboard
-* **Hotkeys**: one key to your favorite views
-
-<!-- pause -->
-
-Run `k9s info` to see where these files live on your machine.
+* **Skins**: red for prod
+* **Aliases**: `:dp` for deployments
+* **Plugins**: a key for any shell command
 
 <!--
 speaker_note: |
   A red skin for production is the single best k9s setting. You will never confuse prod and staging again.
+  Hotkeys give one key to your favorite views. "k9s info" shows where all these files live.
 -->
 
 <!-- end_slide -->
@@ -622,50 +486,45 @@ Three ways to manage Python versions
 
 ### pyenv
 
-The classic. Shims on your `PATH`.
+The classic
 
 ```bash
-pyenv install 3.12
 pyenv local 3.12
-python --version
 ```
 
 <!-- column: 1 -->
 
 ### uv
 
-Very fast, from Astral. Python and packages.
+The fast one
 
 ```bash
-uv python install 3.12 3.13
 uv python pin 3.12
-uv run python --version
 ```
 
 <!-- column: 2 -->
 
 ### mise
 
-One tool for Python, Node, Go and more.
+All languages
 
 ```bash
 mise use python@3.12
-mise use node@22
-python --version
 ```
 
 <!-- reset_layout -->
 
 <!-- pause -->
 
-All three write a file into the project (`.python-version` or `mise.toml`), so the right version follows you into the folder.
+The version follows you into the folder.
 
 <!--
 speaker_note: |
-  pyenv is the classic: it puts shims on your PATH and picks the version per folder.
-  uv installs Python in seconds and also handles virtual environments and packages.
-  mise does the same idea for many languages at once, so it can replace nvm and pyenv together.
-  And Powerlevel10k's pyenv and virtualenv segments show you which one is active.
+  pyenv puts shims on your PATH and picks the version per folder.
+  uv, from Astral, installs Python in seconds and also handles virtual environments and packages.
+  mise does the same idea for Python, Node, Go and more, so it can replace nvm and pyenv together.
+  All three write a file into the project, .python-version or mise.toml.
+  Powerlevel10k's pyenv and virtualenv segments show you which one is active.
 -->
 
 <!-- end_slide -->
@@ -680,21 +539,19 @@ speaker_note: |
 Modern replacements for old commands
 ===
 
-| Old | New | Why |
-|---|---|---|
-| `cat` | `bat` | Syntax highlighting and line numbers |
-| `ls` | `eza` | Colors, icons, git status |
-| `cd` | `zoxide` | Jump to folders by a part of the name |
-| `grep` | `ripgrep` (`rg`) | Much faster, respects `.gitignore` |
-| `ctrl-r` | `fzf` | Fuzzy search your history |
-
-```bash
-brew install bat eza zoxide ripgrep fzf
-```
+| Old | New |
+|---|---|
+| `cat` | `bat` |
+| `ls` | `eza` |
+| `cd` | `zoxide` |
+| `grep` | `rg` |
+| `ctrl-r` | `fzf` |
 
 <!--
 speaker_note: |
-  These are drop-in upgrades. Install them, alias the old names, and you're done.
+  bat adds syntax highlighting, eza adds colors, icons and git status, zoxide jumps by part of a name,
+  ripgrep is much faster and respects .gitignore, fzf fuzzy-searches your history.
+  Drop-in upgrades: install them, alias the old names, done.
 -->
 
 <!-- end_slide -->
@@ -712,20 +569,30 @@ Slide title
 <!-- pause -->
 * Another bullet
 
-![image:width:80%](images/k9s.png)
-
 <!-- end_slide -->
-```
-
-```bash
-brew install presenterm
-presenterm talk.md
 ```
 
 <!--
 speaker_note: |
   Every slide you saw is one Markdown file. Images, columns, code highlighting and speaker notes, all in the terminal.
   My speaker notes are running in a second terminal right now.
+-->
+
+<!-- end_slide -->
+
+<!-- jump_to_middle -->
+
+Everything is in the README
+===
+
+Every tool, every install step, and this deck:
+
+**github.com/OmriBarZik/Terminal-To-The-Max**
+
+<!--
+speaker_note: |
+  Terminals, Oh My Zsh and the plugins, Powerlevel10k and the font, k9s, pyenv, uv, mise, the modern CLI tools,
+  presenterm, and the playground script from the live demo. All in one README.
 -->
 
 <!-- end_slide -->
@@ -739,11 +606,11 @@ One more thing 🦜
 curl parrot.live
 ```
 
-Try it after the talk. Press `ctrl-c` to stop the party.
+Try it after the talk.
 
 <!--
 speaker_note: |
-  The dancing parrot from the original talk. Don't run it now, or we'll be here all night.
+  The dancing parrot from the original talk. Don't run it now, or we'll be here all night. ctrl-c stops the party.
 -->
 
 <!-- end_slide -->
