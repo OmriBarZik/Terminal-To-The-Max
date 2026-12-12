@@ -7,7 +7,7 @@ The tools themselves are in the [README](README.md).
 
 ```
 .
-├── talk.md            # the presentation (34 slides, speaker notes inside)
+├── talk.md            # the presentation (37 slides, speaker notes inside)
 ├── config.yaml        # presenterm settings: image protocol, transitions, speaker notes
 ├── images/            # slide images
 ├── demo/
@@ -50,12 +50,17 @@ Warp draws images with the iTerm2 image protocol and the Kitty graphics protocol
 2. `config.yaml` forces `image_protocol: iterm2`. If images don't show, change it to
    `kitty-remote`. Avoid `kitty-local`: it sends images as files, which Warp doesn't read yet.
 3. Don't run it inside tmux, or turn on `set -g allow-passthrough on`.
-4. Go full screen (`ctrl+cmd+F`) and set the font size, then run the overflow check above.
+4. Set the font to **FiraCode Nerd Font** and turn on **Show ligatures in terminal**
+   (Settings > Appearance > Text). Install steps are in the [README](README.md#1-install-a-nerd-font-fira-code).
+5. Go full screen (`ctrl+cmd+F`) and set the font size, then run the overflow check above.
 
 In iTerm2, Ghostty and Kitty, the default `auto` protocol should work, so you can remove
 the `image_protocol` line there.
 
 ### Regenerate the images
+
+The images use Fira Code. The script finds FiraCode Nerd Font in `~/Library/Fonts` after
+`brew install --cask font-fira-code-nerd-font`, or a folder you point to with `FIRA_CODE_DIR`.
 
 ```bash
 pip install pillow

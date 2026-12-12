@@ -82,18 +82,31 @@ versions, and the Kubernetes context.
 > has very limited support and no new features are planned. It's stable and works well.
 > [Starship](https://starship.rs/) is the actively developed alternative.
 
-#### 1. Install the font
+#### 1. Install a Nerd Font: Fira Code
 
-Powerlevel10k recommends MesloLGS NF. Without a Nerd Font, icons show as boxes.
+[Nerd Fonts](https://www.nerdfonts.com/) are coding fonts patched with thousands of icons
+(Font Awesome, Devicons, Octicons, Material Design, Powerline symbols). Powerlevel10k draws
+its icons from one, and without one they show as boxes.
+
+The lecture uses **FiraCode Nerd Font**: [Fira Code](https://github.com/tonsky/FiraCode) with
+programming ligatures (`=>`, `!=`, `===` drawn as one symbol) plus the Nerd Font icons.
 
 ```bash
-brew install --cask font-meslo-for-powerlevel10k
+brew install --cask font-fira-code-nerd-font
 ```
 
-Then pick **MesloLGS NF** as the font in your terminal's settings. Other Nerd Fonts are
-listed at [nerdfonts.com](https://www.nerdfonts.com/) (for example
-`brew install --cask font-fira-code-nerd-font`). The old `homebrew/cask-fonts` tap is
-archived, so no `brew tap` is needed anymore.
+Then pick **FiraCode Nerd Font** as the font in your terminal's settings, and turn on ligatures:
+
+| Terminal | Ligatures |
+|---|---|
+| Warp | Settings > Appearance > Text > **Show ligatures in terminal** |
+| iTerm2 | Settings > Profiles > Text > **Ligatures** |
+| Ghostty | On by default |
+| Kitty | On by default |
+
+Powerlevel10k's own recommendation is MesloLGS NF (`brew install --cask font-meslo-for-powerlevel10k`).
+Any Nerd Font works. After you change the font, run `p10k configure` again.
+The old `homebrew/cask-fonts` tap is archived, so no `brew tap` is needed anymore.
 
 #### 2. Install the theme
 

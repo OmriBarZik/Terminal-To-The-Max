@@ -1,4 +1,4 @@
-import sys
+import glob, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT = sys.argv[1]
 C = dict(base="#1e1e2e", mantle="#181825", crust="#11111b", text="#cdd6f4", sub="#a6adc8",
@@ -6,9 +6,35 @@ C = dict(base="#1e1e2e", mantle="#181825", crust="#11111b", text="#cdd6f4", sub=
          green="#a6e3a1", peach="#fab387", red="#f38ba8", yellow="#f9e2af", teal="#94e2d5",
          pink="#f5c2e7", sky="#89dceb", lav="#b4befe")
 INTER = "/usr/share/fonts/opentype/inter/Inter-%s.otf"
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono%s.ttf"
+SYM = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono%s.ttf"  # fallback for symbols Fira Code lacks
+
+# Fira Code, the talk's font. Looks in $FIRA_CODE_DIR, ./fonts, then the usual font folders.
+def find_fira(style):
+    dirs = [os.environ.get("FIRA_CODE_DIR", ""), "fonts", os.path.expanduser("~/Library/Fonts"),
+            "/Library/Fonts", os.path.expanduser("~/.local/share/fonts"), "/usr/share/fonts"]
+    for d in filter(None, dirs):
+        for pat in (f"FiraCode-{style}.ttf", f"FiraCodeNerdFont-{style}.ttf", f"FiraCode-{style}.otf"):
+            hits = glob.glob(os.path.join(d, "**", pat), recursive=True)
+            if hits:
+                return hits[0]
+    return None
+
+FIRA = {b: find_fira("Bold" if b else "Regular") for b in (False, True)}
+if not FIRA[False]:
+    print("Fira Code not found, using DejaVu Sans Mono. brew install --cask font-fira-code-nerd-font", file=sys.stderr)
+
 def f(w, s): return ImageFont.truetype(INTER % w, s)
-def m(s, b=False): return ImageFont.truetype(MONO % ("-Bold" if b else ""), s)
+def ms(s, b=False): return ImageFont.truetype(SYM % ("-Bold" if b else ""), s)
+def m(s, b=False, text=""):
+    """Fira Code, unless the text has a symbol Fira Code can't draw."""
+    if not FIRA[b]:
+        return ms(s, b)
+    font = ImageFont.truetype(FIRA[b], s)
+    missing = bytes(font.getmask("\U000F0000"))
+    for ch in set(text):
+        if not ch.isspace() and bytes(font.getmask(ch)) == missing:
+            return ms(s, b)
+    return font
 
 def canvas(w=1600, h=900):
     im = Image.new("RGB", (w, h), C["crust"])
@@ -32,7 +58,7 @@ def window(d, box, title="", r=22):
     return x0+32, y0+80
 
 def seg(d, x, y, text, bg, fg=C["crust"], h=46, font=None):
-    font = font or m(24, True)
+    font = font or m(24, True, text)
     w = d.textlength(text, font=font) + 36
     d.rectangle((x, y, x+w, y+h), fill=bg)
     d.polygon([(x+w, y), (x+w+20, y+h/2), (x+w, y+h)], fill=bg)
@@ -44,7 +70,7 @@ def save(im, name): im.save(f"{OUT}/{name}", optimize=True)
 # 1 title
 im, d = canvas()
 d.text((120, 210), "~/talks", font=m(34), fill=C["mauve"])
-d.text((290, 210), "❯", font=m(34, True), fill=C["green"])
+d.text((290, 210), "❯", font=m(34, True, "❯"), fill=C["green"])
 d.text((120, 290), "Terminal", font=f("ExtraBold", 150), fill=C["text"])
 d.text((120, 450), "To The Max", font=f("ExtraBold", 150), fill=C["mauve"])
 d.rectangle((126, 640, 146, 700), fill=C["green"])
@@ -66,7 +92,7 @@ for i, (name, tag, pts, col) in enumerate(cards):
     d.text((x+26, y+70), name, font=f("ExtraBold", 54), fill=col)
     d.text((x+26, y+145), tag, font=f("Medium", 28), fill=C["sub"])
     for j, p in enumerate(pts):
-        d.text((x+26, y+240+j*90), "›", font=m(30, True), fill=col)
+        d.text((x+26, y+240+j*90), "›", font=m(30, True, "›"), fill=col)
         d.text((x+58, y+243+j*90), p, font=f("Medium", 24), fill=C["text"])
 save(im, "terminals.png")
 
@@ -74,19 +100,21 @@ save(im, "terminals.png")
 im, d = canvas(1600, 800)
 d.text((100, 60), "Same shell, very different prompt", font=f("ExtraBold", 64), fill=C["text"])
 x, y = window(d, (100, 180, 1500, 380), "before")
-d.text((x, y+10), "omri@MacBook-Pro ~ % ", font=m(30), fill=C["text"])
-d.rectangle((x+420, y+12, x+438, y+46), fill=C["text"])
+before = "omri@MacBook-Pro ~ % "
+d.text((x, y+10), before, font=m(30, False, before), fill=C["text"])
+cx = x + d.textlength(before, font=m(30, False, before))
+d.rectangle((cx, y+12, cx+18, y+46), fill=C["text"])
 x, y = window(d, (100, 430, 1500, 740), "after · powerlevel10k")
 xx = seg(d, x, y, "  ~/code/memeler", C["blue"])
 xx = seg(d, xx, y, "  main ✚2 ⇡1", C["green"])
 rx = 1468
 for text, col in reversed([("✔", C["green"]), ("3.2s", C["yellow"]), ("node 22", C["teal"]), ("py 3.13", C["peach"]), ("⎈ prod-eu", C["red"])]):
-    w = d.textlength(text, font=m(24, True)) + 36
+    w = d.textlength(text, font=m(24, True, text)) + 36
     d.rectangle((rx-w, y, rx, y+46), fill=col)
     d.polygon([(rx-w, y), (rx-w-20, y+23), (rx-w, y+46)], fill=col)
-    d.text((rx-w+18, y+9), text, font=m(24, True), fill=C["crust"])
+    d.text((rx-w+18, y+9), text, font=m(24, True, text), fill=C["crust"])
     rx -= w + 26
-d.text((x, y+90), "❯", font=m(34, True), fill=C["green"])
+d.text((x, y+90), "❯", font=m(34, True, "❯"), fill=C["green"])
 d.text((x+40, y+92), "kubectl get pods", font=m(30), fill=C["text"])
 save(im, "prompt-before-after.png")
 
@@ -149,10 +177,23 @@ for i, (name, esc, who, col) in enumerate(rows):
     d.text((760, y+40), who, font=f("Medium", 32), fill=C["text"])
 save(im, "image-protocols.png")
 
+# 8 Fira Code ligatures
+im, d = canvas(1600, 800)
+d.text((100, 60), "Fira Code: ligatures for code", font=f("ExtraBold", 68), fill=C["text"])
+d.text((100, 160), "Same characters, drawn as one symbol.", font=f("Medium", 38), fill=C["sub"])
+sample = "=>  ->  !=  ===  >=  <=  &&  ||  ::"
+for i, (label, feats, col) in enumerate([("ligatures off", ["-calt", "-liga"], C["ov"]),
+                                         ("ligatures on", None, C["green"])]):
+    x, y = window(d, (100, 260 + i*260, 1500, 480 + i*260), label)
+    font = m(52, False, sample)
+    kw = {"features": feats} if feats else {}
+    d.text((x, y+40), sample, font=font, fill=col if i else C["text"], **kw)
+save(im, "fira-code.png")
+
 # 7 questions
 im, d = canvas(1600, 700)
 d.text((120, 200), "Questions?", font=f("ExtraBold", 150), fill=C["text"])
-d.text((126, 420), "❯ exit", font=m(48, True), fill=C["green"])
+d.text((126, 420), "❯ exit", font=m(48, True, "❯ exit"), fill=C["green"])
 d.text((126, 520), "omribarzik.com", font=f("Medium", 40), fill=C["sub"])
 save(im, "questions.png")
 print("ok")

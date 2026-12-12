@@ -353,6 +353,56 @@ speaker_note: |
 
 <!-- end_slide -->
 
+Nerd Fonts
+===
+
+<!-- incremental_lists: true -->
+
+* Your coding font, plus **10,000+ icons**
+* Git, folders, languages, Kubernetes
+* No Nerd Font? Your prompt shows ☐ boxes
+
+<!--
+speaker_note: |
+  All those icons in the prompt come from the font, not from zsh.
+  Nerd Fonts takes popular coding fonts and patches in icon sets: Font Awesome, Devicons, Octicons, Material Design and the Powerline symbols.
+  Powerlevel10k needs one, and so do tools like eza with --icons. Without it you get empty boxes.
+  There are dozens of patched fonts on nerdfonts.com. Pick the one you like to read code in.
+-->
+
+<!-- end_slide -->
+
+My pick: Fira Code
+===
+
+<!-- incremental_lists: true -->
+
+* **Ligatures**: `=>` `!=` `===` become one symbol
+* Comes as a Nerd Font: **FiraCode Nerd Font**
+* Free and open source
+
+<!--
+speaker_note: |
+  My recommendation is Fira Code. It's easy to read and it has programming ligatures: two or three characters drawn as one symbol.
+  The Nerd Font version is called FiraCode Nerd Font, so you get the ligatures and the icons in one font.
+  It's the font this whole talk is set in. Powerlevel10k's own pick is MesloLGS NF, but any Nerd Font works: run p10k configure after you switch.
+-->
+
+<!-- end_slide -->
+
+<!-- jump_to_middle -->
+
+![image:width:100%](images/fira-code.png)
+
+<!--
+speaker_note: |
+  Same characters, top and bottom. The only difference is that ligatures are on in the bottom one.
+  Ghostty and Kitty show them by default. In Warp it's a setting, "Show ligatures in terminal". In iTerm2 it's "Ligatures" in the profile's Text tab.
+  If you hate them, turn them off. The font still looks good.
+-->
+
+<!-- end_slide -->
+
 Why Powerlevel10k
 ===
 
@@ -372,7 +422,6 @@ speaker_note: |
   Transient prompt shrinks old prompts so history stays clean, and it's fast even in huge repos.
   Be aware the README says it has very limited support now: no new features, most bugs won't be fixed.
   For me it's done, stable software. If you want something actively developed, Starship is still a good pick.
-  You need a Nerd Font first, or you'll see boxes instead of icons. The README has the steps.
 -->
 
 <!-- end_slide -->
