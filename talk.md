@@ -591,8 +591,8 @@ Every tool, every install step, and this deck:
 
 <!--
 speaker_note: |
-  Terminals, Oh My Zsh and the plugins, Powerlevel10k and the font, k9s, pyenv, uv, mise, the modern CLI tools,
-  presenterm, and the playground script from the live demo. All in one README.
+  Terminals, Oh My Zsh and the plugins, Powerlevel10k and the font, k9s, pyenv, uv, mise and the modern CLI tools. All in one README.
+  If you want to run this deck yourself, the link at the bottom of the README explains how.
 -->
 
 <!-- end_slide -->

@@ -1,14 +1,7 @@
 # Terminal To The Max
 
-The slides, images and a cheat sheet for the **Terminal To The Max** lecture, with
-instructions on how to install every tool shown in it.
+Every tool from the **Terminal To The Max** lecture, with how to install and use it.
 
-The talk itself runs inside the terminal: it's one Markdown file rendered by
-[presenterm](https://github.com/mfontanini/presenterm).
-
-- [Repository layout](#repository-layout)
-- [Run the presentation](#run-the-presentation)
-- [Live demo](#live-demo)
 - [Installations](#installations)
   - [Terminals](#terminals)
   - [Zsh](#zsh)
@@ -20,88 +13,6 @@ The talk itself runs inside the terminal: it's one Markdown file rendered by
 - [Python versions](#python-versions)
 - [Modern CLI tools](#modern-cli-tools)
 - [Bonus: the dancing parrot](#bonus-the-dancing-parrot)
-
-## Repository layout
-
-```
-.
-├── talk.md            # the presentation (34 slides, speaker notes inside)
-├── config.yaml        # presenterm settings: image protocol, transitions, speaker notes
-├── images/            # slide images
-├── demo/
-│   └── setup.sh       # builds the playground folder for the live demo
-├── tools/
-│   └── make_images.py # regenerates the images (Python + Pillow)
-└── README.md          # this cheat sheet
-```
-
-## Run the presentation
-
-```bash
-brew install presenterm
-
-presenterm -c config.yaml talk.md      # while editing: reloads on every save
-presenterm -c config.yaml -p talk.md   # on stage: presentation mode
-```
-
-Speaker notes in a second terminal window:
-
-```bash
-presenterm -c config.yaml -l talk.md
-```
-
-Keys: arrows or space to move, `gg` first slide, `G` last slide, `ctrl+c` to quit.
-
-Check that nothing is cut off at your font size (it passes at 100 × 30 and larger):
-
-```bash
-presenterm -c config.yaml --validate-overflows talk.md
-```
-
-### Showing images in Warp
-
-Warp draws images with the iTerm2 image protocol and the Kitty graphics protocol
-(both since March 2025). There is no setting to turn on.
-
-1. Update Warp to a recent build.
-2. `config.yaml` forces `image_protocol: iterm2`. If images don't show, change it to
-   `kitty-remote`. Avoid `kitty-local`: it sends images as files, which Warp doesn't read yet.
-3. Don't run it inside tmux, or turn on `set -g allow-passthrough on`.
-4. Go full screen (`ctrl+cmd+F`) and set the font size, then run the overflow check above.
-
-In iTerm2, Ghostty and Kitty, the default `auto` protocol should work, so you can remove
-the `image_protocol` line there.
-
-### Regenerate the images
-
-```bash
-pip install pillow
-python3 tools/make_images.py images
-```
-
-## Live demo
-
-The Oh My Zsh part of the talk is live. The slides are cue cards, and the full script is in the
-speaker notes. Before the talk, build the playground (it only creates a new folder):
-
-```bash
-bash demo/setup.sh        # creates ~/ttm-demo
-cd ~/ttm-demo
-```
-
-It holds the three folders and the `package.json` from the [AutoComplete](#autocomplete) and
-[npm](#npm) examples, plus a small git history for `gst` and `glol`.
-
-What to show, in order:
-
-1. **Autocomplete**: `cd dir⇥`, `cd Cats⇥`, `cd awes⇥⇥`, `npm run ⇥⇥`, `npm run build⇥⇥`
-2. **Aliases**: `..`, `...`, `-`, `2`, `l`, `ll`, `z awes`, then `gst`, `gcb demo`, `gcmsg`, `glol`, `npmst`, `npmt`
-3. **zsh-autosuggestions**: type the start of an earlier command, press `→` to accept the grey text
-4. **zsh-syntax-highlighting**: type `gti` (red), fix it to `git` (green)
-5. **sudo**: run a command that fails, press `Esc` twice
-
-Run step 1 and 2 once before the talk, so `z` and the autosuggestions have history to use.
-`ggp` and `ggl` need a remote, so only mention them.
 
 ## Installations
 
@@ -156,9 +67,7 @@ In `~/.zshrc`:
 
 ```bash
 plugins=(
-  git npm kubectl docker
-  sudo copypath extract z aliases
-  history-substring-search colored-man-pages
+  git npm kubectl sudo z aliases
   zsh-autosuggestions zsh-syntax-highlighting
 )
 ```
@@ -217,7 +126,7 @@ typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
 )
 
 # Show the Kubernetes context only while typing these commands
-typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|kubens|k9s'
+typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|k9s'
 
 # Show the Node version in every folder, not only Node projects
 typeset -g POWERLEVEL9K_NODE_VERSION_PROJECT_ONLY=false
@@ -331,8 +240,7 @@ kaf   # kubectl apply -f
 
 ```
 sudo       # press Esc twice to put sudo in front of the last command
-copypath   # copy the current folder's path
-extract    # extract any archive: extract file.tar.gz
+z awes     # (z plugin) jump to the folder you visit most that matches
 als        # (aliases plugin) list every alias you have
 ```
 
@@ -421,3 +329,8 @@ brew install bat eza zoxide ripgrep fzf
 ```bash
 curl parrot.live   # ctrl+c to stop the party
 ```
+
+## Presenting this talk
+
+The talk runs in the terminal with presenterm. How to run it, show images in Warp and
+set up the live demo: [PRESENTATION.md](PRESENTATION.md).
