@@ -64,7 +64,7 @@ The script for each demo slide is in that slide's speaker notes:
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the deck and publishes it to:
 
-https://omribarzik.github.io/terminal-to-the-max/
+https://omribarzik.github.io/Terminal-To-The-Max/
 
 To turn it on the first time:
 
