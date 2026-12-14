@@ -184,6 +184,7 @@ git: "gst" is status. "gcb demo" creates a branch. "gcmsg 'message'" commits. "g
 "ggp" and "ggl" push and pull the current branch. Don't run them here, there's no remote.
 npm: "npmst" runs npm start, "npmt" runs npm test.
 "als" lists every alias.
+Then show a suffix alias: "alias -s json=code", then type "package.json" and Enter. It opens in VS Code. The backup has it.
 -->
 
 ---
@@ -572,7 +573,29 @@ cat: /etc/sudoers: Permission denied
 $ sudo cat /etc/sudoers
 ```
 
+<Link to="backup-suffix" class="backup-link">next backup ↪</Link>
+
+---
+routeAlias: backup-suffix
+class: code-slide
+---
+
+# Backup · Suffix aliases
+
+<BackLink />
+
+```bash
+alias -s json=code
+package.json        # opens in VS Code
+```
+
 <Link to="backup-zshrc" class="backup-link">next backup ↪</Link>
+
+<!--
+A suffix alias ties a file extension to a program. Type just the file name and press Enter, zsh opens it with that program.
+Works for any extension: alias -s md=code, alias -s log=less.
+Needs the "code" command on your PATH (VS Code: Shell Command: Install 'code' command in PATH).
+-->
 
 ---
 routeAlias: backup-zshrc
