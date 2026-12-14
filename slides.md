@@ -231,27 +231,20 @@ class: code-slide
 
 # Step 1 · A Nerd Font
 
+<div class="icon-row">
+  <mdi-source-branch /><mdi-folder /><logos-nodejs-icon /><logos-python /><logos-kubernetes /><mdi-apple />
+</div>
+
 ```bash
 brew install --cask font-fira-code-nerd-font
 ```
 
 <!--
-All those icons in the prompt come from the font, not from zsh.
-Nerd Fonts takes popular coding fonts and patches in more than 10,000 icons: git, folders, languages, Kubernetes.
-Without one your prompt shows empty boxes. Then set it as your terminal's font.
--->
-
----
-layout: image
-image: /images/fira-code.png
-backgroundSize: contain
----
-
-<!--
-My pick is Fira Code. Easy to read, free, and it has programming ligatures: two or three characters drawn as one symbol.
-Same characters, top and bottom. The only difference is that ligatures are on in the bottom one.
-The Nerd Font version is called FiraCode Nerd Font, so you get the ligatures and the icons in one font. It's the font this whole talk is set in.
-Ghostty and Kitty show ligatures by default. In Warp it's a setting, "Show ligatures in terminal". In iTerm2 it's "Ligatures" in the profile's Text tab.
+Powerlevel10k wants to show cool icons: the git branch, the folder, Node, Python, Kubernetes, your OS.
+Those icons don't come from zsh or from the theme. They come from the font.
+A Nerd Font is a coding font with more than 10,000 icons patched in. Without one, your prompt shows empty boxes.
+My pick is FiraCode Nerd Font: easy to read, free, with ligatures and all the icons in one font. It's the font this whole talk is set in.
+Install it, then set it as your terminal's font.
 -->
 
 ---

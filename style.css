@@ -162,9 +162,14 @@
 .hero-emoji { font-size: 7rem; line-height: 1; }
 
 /* Code on its own slide: bigger and centered */
-.slidev-layout .slidev-code-wrapper { max-width: 100%; }
+/* Every code block sits in the middle of the slide */
+.slidev-layout .slidev-code-wrapper { width: fit-content; max-width: 100%; margin: 1.5rem auto !important; }
 
 /* Slides that are a title plus one or two lines of code */
-.code-slide .slidev-code-wrapper { margin: 4.5rem auto 0; width: fit-content; max-width: 100%; }
-.code-slide .big-number + .slidev-code-wrapper { margin-top: 0; }
+.code-slide .slidev-code-wrapper { margin: 4.5rem auto 0 !important; width: fit-content; max-width: 100%; }
+.code-slide .big-number + .slidev-code-wrapper { margin-top: 0 !important; }
 .code-slide pre.shiki { font-size: 1.7rem !important; line-height: 1.7 !important; padding: 1.2rem 1.8rem !important; }
+
+/* A row of prompt icons (the Nerd Font slide) */
+.icon-row { display: flex; justify-content: center; gap: 2.5rem; font-size: 4rem; margin-top: 3.5rem; color: var(--ttm-mauve, #cba6f7); }
+.code-slide .icon-row + .slidev-code-wrapper { margin-top: 3rem !important; }
