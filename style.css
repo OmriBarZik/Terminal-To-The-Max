@@ -173,3 +173,6 @@
 /* A row of prompt icons (the Nerd Font slide) */
 .icon-row { display: flex; justify-content: center; gap: 2.5rem; font-size: 4rem; margin-top: 3.5rem; color: var(--ttm-mauve, #cba6f7); }
 .code-slide .icon-row + .slidev-code-wrapper { margin-top: 3rem !important; }
+
+/* Backup slides with long lines: smaller code so nothing scrolls */
+.small-code .slidev-code-wrapper pre, .small-code pre.shiki { font-size: 0.85rem !important; }

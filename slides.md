@@ -661,6 +661,7 @@ The prompt image earlier in the deck shows what it looks like.
 
 ---
 routeAlias: backup-slow
+class: small-code
 ---
 
 # Backup · A faster ~/.zshrc
