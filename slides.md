@@ -1,7 +1,7 @@
 ---
 theme: default
 title: Terminal To The Max
-info: Terminals, plugins, Powerlevel10k, k9s and Python versions, by Omri Bar-Zik
+info: Terminals, Oh My Zsh, Powerlevel10k and fixing a slow terminal, by Omri Bar-Zik
 author: Omri Bar-Zik
 colorSchema: dark
 fonts:
@@ -24,19 +24,26 @@ And there's a real terminal inside these slides, so the demo happens right here.
 
 # What's in it for me?
 
-<div class="tiles">
-  <Tile v-click label="Terminals"><mdi-monitor /></Tile>
+<div class="tiles cols-4">
+  <Tile v-click label="Terminal"><mdi-monitor /></Tile>
   <Tile v-click label="Oh My Zsh"><devicon-ohmyzsh /></Tile>
   <Tile v-click label="Powerlevel10k"><mdi-lightning-bolt /></Tile>
-  <Tile v-click label="k9s"><mdi-dog-side /></Tile>
-  <Tile v-click label="Python"><logos-python /></Tile>
-  <Tile v-click label="Bonus"><mdi-gift /></Tile>
+  <Tile v-click label="Slow terminal?"><mdi-speedometer-slow /></Tile>
 </div>
 
+<div class="parrot-hint">🦜<sup>*</sup></div>
+
 <!--
-Six stops: four terminals, Oh My Zsh with a live demo, Powerlevel10k, k9s, Python versions, and a bonus.
+Four parts: what a terminal is, Oh My Zsh with a live demo, Powerlevel10k, and what to do when your terminal gets slow.
+The little parrot in the corner? That's a surprise for the end. Don't ask.
 You don't need to write anything down. Every install step is in the README of the repo, link at the end.
 -->
+
+---
+layout: section
+---
+
+# 01 · What's a terminal?
 
 ---
 
@@ -50,7 +57,7 @@ You don't need to write anything down. Every install step is in the README of th
 <!--
 There are many kinds of terminals: the font, the novel, five songs, and of course the movie "The Terminal".
 Today we mean the computer terminal: a program that opens a window and lets you talk to the shell.
-It draws the window: text, colors, fonts, images.
+It draws the window: text, colors, fonts, images. iTerm2, Warp, Ghostty, Kitty, the README lists them.
 A shell exposes the operating system's services: start programs, read and write files, anything, if you know the commands.
 The terminal is the screen. The shell is the brain.
 -->
@@ -75,123 +82,62 @@ Zsh is the default on Macs, with a good balance of features and compatibility. T
 layout: section
 ---
 
-# 01 · The terminals
-
----
-layout: image
-image: /images/terminals.png
-backgroundSize: contain
----
-
-<!--
-Four terminals I want to show you. They all run zsh, and everything in this talk works in all of them.
-The difference is what the terminal itself gives you on top.
--->
-
----
-
-# <simple-icons-iterm2 class="title-icon" /> iTerm2
-
-<div class="tiles">
-  <Tile v-click label="Split panes"><mdi-view-split-vertical /></Tile>
-  <Tile v-click label="tmux as tabs"><mdi-tab /></Tile>
-  <Tile v-click label="Triggers"><mdi-alert /></Tile>
-</div>
-
-<!--
-iTerm2 has been the default "real terminal" on Mac for over a decade. Free, stable, packed with features.
-Split panes and a hotkey window. tmux sessions show up as native tabs.
-Triggers: for example, highlight every ERROR in red.
-Profiles, shell integration to jump between commands, and inline images with imgcat.
--->
-
----
-
-# <simple-icons-warp class="title-icon" /> Warp
-
-<div class="tiles">
-  <Tile v-click label="Blocks"><mdi-view-agenda /></Tile>
-  <Tile v-click label="Editor input"><mdi-keyboard /></Tile>
-  <Tile v-click label="AI agent"><mdi-robot /></Tile>
-</div>
-
-<!--
-Warp rethinks the terminal: every command and its output is a block you can copy and share.
-The input line works like a code editor. And there's a built-in AI agent.
-Workflows let the team save parameterized commands. It's written in Rust and rendered on the GPU.
-Since March 2025 it speaks the iTerm2 and Kitty image protocols.
--->
-
----
-
-# <simple-icons-ghostty class="title-icon" /> Ghostty
-
-<div class="tiles">
-  <Tile v-click label="Fast" sub="written in Zig"><mdi-lightning-bolt /></Tile>
-  <Tile v-click label="Native UI"><mdi-apple /></Tile>
-  <Tile v-click label="Kitty graphics"><mdi-image-multiple /></Tile>
-</div>
-
-<!--
-Built by Mitchell Hashimoto, HashiCorp's co-founder, in Zig. Its goal is fast, feature rich and native, without choosing two of three.
-A native UI on each OS. Zero config to start, one plain text file when you want more.
-Version 1.4 (October 2026) added the complete Kitty graphics protocol, animated images included.
--->
-
----
-
-# <simple-icons-kitty class="title-icon" /> Kitty
-
-<div class="tiles">
-  <Tile v-click label="Keyboard first"><mdi-keyboard-settings /></Tile>
-  <Tile v-click label="Kittens" sub="icat · diff · ssh"><mdi-cat /></Tile>
-  <Tile v-click label="Image protocol"><mdi-image /></Tile>
-</div>
-
-<!--
-Kitty is for people who want to control everything from a config file and the keyboard.
-Kittens are small built-in tools: icat shows images, diff shows side-by-side diffs, ssh brings your setup to remote machines.
-Its image protocol became the standard others implement: Ghostty, Warp and iTerm2 all speak it.
--->
-
----
-layout: image
-image: /images/image-protocols.png
-backgroundSize: contain
----
-
-<!--
-Terminals can draw real images, not only text. They do it with an image protocol.
-There are three main ones: iTerm2's inline images, the Kitty graphics protocol, and the old sixel.
-Which one works depends on your terminal. Try "kitten icat" in Kitty or Ghostty, or "imgcat" in iTerm2.
--->
-
----
-layout: section
----
-
 # 02 · Oh My Zsh
 
 ---
+layout: center
+---
 
-# <devicon-ohmyzsh class="title-icon" /> Oh My Zsh
+<div class="text-center">
+  <devicon-ohmyzsh class="hero-logo" />
 
-<div class="tiles cols-4">
-  <Tile label="git"><logos-git-icon /></Tile>
-  <Tile label="npm"><logos-npm-icon /></Tile>
-  <Tile label="kubectl"><logos-kubernetes /></Tile>
-  <Tile label="sudo"><mdi-shield-star /></Tile>
-  <Tile v-click label="z"><mdi-folder-arrow-right /></Tile>
-  <Tile v-click label="autosuggestions"><mdi-auto-fix /></Tile>
-  <Tile v-click label="syntax highlighting"><mdi-palette /></Tile>
-  <Tile v-click label="Live!"><mdi-movie-open /></Tile>
+```bash
+sh -c "$(curl -fsSL https://install.ohmyz.sh)"
+```
+
 </div>
 
 <!--
-Oh My Zsh is a framework on top of zsh: themes, plugins, smarter completion and history.
-One install command, then everything is one plugins list in .zshrc. The full list and install steps are in the README.
-The next slides have a real terminal in them. Before the talk: run "bash demo/setup.sh" once.
-If the terminal doesn't start, each live slide has a small "backup" link in the corner.
+Oh My Zsh is a framework on top of zsh: a community project that manages your zsh configuration.
+One install command. It gives you smarter completion and history out of the box, and two ecosystems: plugins and themes.
+The install command is also in the README.
+-->
+
+---
+class: code-slide
+---
+
+# Plugins
+
+<div class="big-number">300+</div>
+
+```bash
+plugins=(git npm kubectl sudo z)
+```
+
+<!--
+Oh My Zsh ships with more than 300 plugins. You turn one on by adding its name to one list in .zshrc.
+git gives you aliases like gst and gco, npm and kubectl give completion and aliases, sudo adds sudo with Esc Esc, z jumps to folders you use.
+And there are community plugins outside the box, like zsh-autosuggestions and zsh-syntax-highlighting. You clone them once, the README has the commands.
+-->
+
+---
+class: code-slide
+---
+
+# Themes
+
+<div class="big-number">140+</div>
+
+```bash
+ZSH_THEME="agnoster"
+```
+
+<!--
+The other ecosystem: themes. More than 140 come built in, and you pick one with a single line in .zshrc.
+A theme decides what your prompt shows and how it looks.
+And there are community themes too. We'll get to my favorite, Powerlevel10k, in part three.
+Now let's see the plugins live.
 -->
 
 ---
@@ -257,7 +203,7 @@ npm: "npmst" runs npm start, "npmt" runs npm test.
 1. Start typing "npm r". The rest of my last npm command appears in grey. Press right arrow to accept it.
 2. Type "gti" slowly: it's red, it doesn't exist. Fix it to "git": it turns green. All before I press Enter.
 3. Bonus, the sudo plugin: run "cat /etc/sudoers", it fails. Press Esc twice: sudo appears at the front. Don't run it, press ctrl-c.
-The first two plugins aren't built in. You clone them once, the README has the commands.
+These two plugins are community plugins, not built in. The README has the two clone commands.
 -->
 
 ---
@@ -273,26 +219,24 @@ backgroundSize: contain
 ---
 
 <!--
-Same shell, same machine. The difference is the prompt.
+Same shell, same machine. The difference is the prompt, and it's a theme: Powerlevel10k.
 Folder, git branch and status, last command's result and time, Node and Python versions, and which Kubernetes cluster I'm on.
 -->
 
 ---
+class: code-slide
+---
 
-# Nerd Fonts
+# Step 1 · A Nerd Font
 
-<div class="tiles">
-  <Tile v-click label="Your coding font"><mdi-format-font /></Tile>
-  <Tile v-click label="+10,000 icons"><mdi-emoticon-cool /></Tile>
-  <Tile v-click label="No Nerd Font?" sub="☐ ☐ ☐"><mdi-checkbox-blank-outline /></Tile>
-</div>
+```bash
+brew install --cask font-fira-code-nerd-font
+```
 
 <!--
 All those icons in the prompt come from the font, not from zsh.
-Nerd Fonts takes popular coding fonts and patches in icon sets: Font Awesome, Devicons, Octicons, Material Design and the Powerline symbols.
-Git, folders, languages, Kubernetes, all icons.
-Powerlevel10k needs one, and so do tools like eza with --icons. Without it you get empty boxes.
-There are dozens of patched fonts on nerdfonts.com. Pick the one you like to read code in.
+Nerd Fonts takes popular coding fonts and patches in more than 10,000 icons: git, folders, languages, Kubernetes.
+Without one your prompt shows empty boxes. Then set it as your terminal's font.
 -->
 
 ---
@@ -306,26 +250,25 @@ My pick is Fira Code. Easy to read, free, and it has programming ligatures: two 
 Same characters, top and bottom. The only difference is that ligatures are on in the bottom one.
 The Nerd Font version is called FiraCode Nerd Font, so you get the ligatures and the icons in one font. It's the font this whole talk is set in.
 Ghostty and Kitty show ligatures by default. In Warp it's a setting, "Show ligatures in terminal". In iTerm2 it's "Ligatures" in the profile's Text tab.
-Powerlevel10k's own pick is MesloLGS NF, but any Nerd Font works: run p10k configure after you switch.
 -->
 
 ---
+class: code-slide
+---
 
-# Why Powerlevel10k
+# Step 2 · The theme
 
-<div class="tiles">
-  <Tile v-click label="Instant prompt"><mdi-lightning-bolt /></Tile>
-  <Tile v-click label="Setup wizard" sub="p10k configure"><mdi-magic-staff /></Tile>
-  <Tile v-click label="Context on demand"><logos-kubernetes /></Tile>
-</div>
+```bash
+ZSH_THEME="powerlevel10k/powerlevel10k"
+p10k configure
+```
 
 <!--
-In the previous version of this talk I used Starship. I moved to Powerlevel10k for instant prompt and the wizard.
-Instant prompt: the prompt is usable before your plugins finish loading.
-p10k configure: a wizard asks you questions and builds the prompt for you.
-Show on command: the Kubernetes cluster appears only when you start typing kubectl.
+After cloning Powerlevel10k into the custom themes folder (README), it's one line in .zshrc.
+Then "p10k configure": a wizard asks you questions and builds the prompt for you. It writes everything to ~/.p10k.zsh.
+Instant prompt: the prompt is usable before your plugins finish loading. Remember that one for part four.
 Be aware the README says it has very limited support now: no new features, most bugs won't be fixed.
-For me it's done, stable software. If you want something actively developed, Starship is still a good pick.
+For me it's done, stable software. If you want something actively developed, Starship is a good pick.
 -->
 
 ---
@@ -355,117 +298,107 @@ Show what the prompt tells you, one thing at a time. Same shell, still in ~/ttm-
 layout: section
 ---
 
-# 04 · k9s
+# 04 · Why is my terminal slow?
 
 ---
+class: code-slide
+---
 
-# <mdi-dog-side class="title-icon" /> k9s
+# Measure it
 
-<img src="/images/k9s.png" class="mt-4 mx-auto w-4/5 rounded-lg" />
+```bash
+time zsh -i -c exit
+```
 
 <!--
-k9s is like htop for Kubernetes. Watch the cluster live, act with single keys.
-It refreshes live, so a crashing pod jumps out at you.
-"k9s -n payments" starts in a namespace, "k9s --context prod" picks a cluster.
+For everyone who already has Oh My Zsh and a theme, and now waits for every new tab.
+This starts an interactive zsh, which loads your whole .zshrc, and exits right away. "time" tells you how long that took.
+Run it a few times, the first run is often slower. Under about a tenth of a second feels instant. A second or more, let's dig.
+-->
+
+---
+class: code-slide
+---
+
+# Find the culprit
+
+```bash
+zmodload zsh/zprof   # first line of ~/.zshrc
+zprof                # last line of ~/.zshrc
+```
+
+<!--
+zprof is zsh's built-in profiler. Load it at the very top of .zshrc and call it at the very bottom.
+Open a new tab and it prints a table: every function that ran during startup, how many times, and how much time it took.
+The top rows are your culprits. Remove the two lines when you're done.
 -->
 
 ---
 
-# k9s in a few keys
+# The usual suspects
 
 <div class="tiles">
-  <Tile label="Jump" sub=":pods :deploy"><mdi-cube-outline /></Tile>
-  <Tile label="Switch" sub=":ctx :ns"><mdi-swap-horizontal /></Tile>
-  <Tile label="Filter" sub="/text"><mdi-filter /></Tile>
-  <Tile label="Logs · shell · describe" sub="l s d"><mdi-text-box-search /></Tile>
-  <Tile label="X-ray" sub=":xray deploy"><mdi-file-tree /></Tile>
-  <Tile label="All keys" sub="?"><mdi-help-circle /></Tile>
+  <Tile v-click label="nvm" sub="loads Node on every tab"><logos-nodejs-icon /></Tile>
+  <Tile v-click label="compinit" sub="rebuilds completions"><mdi-format-list-checks /></Tile>
+  <Tile v-click label="Too many plugins" sub="each one costs time"><mdi-puzzle /></Tile>
 </div>
 
 <!--
-Nearly everything is one key. Press question mark any time to see them all.
-y shows YAML, shift-f port forwards, ctrl-d deletes, so check where you are first.
-That's why the Powerlevel10k kubecontext segment matters. ":pulses" gives a live dashboard.
+nvm: its setup script finds and loads a Node version every time a shell starts. Often the single biggest cost.
+compinit: the completion system. It scans and checks every completion file. Called twice, or with a broken cache, it gets slow.
+Plugins: every plugin is code that runs on startup. Ten you never use still cost you on every tab.
 -->
 
 ---
+class: code-slide
+---
 
-# Make k9s yours
+# Fix it
 
-<div class="tiles">
-  <Tile v-click label="Skins" sub="red for prod"><mdi-palette /></Tile>
-  <Tile v-click label="Aliases" sub=":dp"><mdi-tag-multiple /></Tile>
-  <Tile v-click label="Plugins" sub="a key for any command"><mdi-puzzle /></Tile>
-</div>
+```bash
+zstyle ':omz:plugins:nvm' lazy yes
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+```
 
 <!--
-A red skin for production is the single best k9s setting. You will never confuse prod and staging again.
-Aliases: ":dp" for deployments. Plugins bind a key to any shell command.
-Hotkeys give one key to your favorite views. "k9s info" shows where all these files live.
--->
-
----
-layout: section
----
-
-# 05 · Python versions
-
----
-layout: image
-image: /images/python-versions.png
-backgroundSize: contain
----
-
-<!--
-Ask a Mac "which python" and you might get the system one, Homebrew's, or something else.
-One project needs 3.11, another 3.13. We need a version manager.
+Lazy loading: Oh My Zsh's nvm plugin can wait until you actually type node, npm or nvm. Put the zstyle line before Oh My Zsh loads, and use the nvm plugin instead of nvm's own script.
+Instant prompt: Powerlevel10k draws the prompt right away and loads everything else behind it. p10k configure turns it on, this is the line in ~/.p10k.zsh.
+And remove plugins you don't use. Then measure again.
 -->
 
 ---
 
-# Three ways to pick a Python
-
-<div class="tiles">
-  <Tile v-click label="pyenv" sub="pyenv local 3.12"><logos-python /></Tile>
-  <Tile v-click label="uv" sub="uv python pin 3.12"><logos-uv /></Tile>
-  <Tile v-click label="mise" sub="mise use python@3.12"><mdi-tools /></Tile>
-</div>
-
-<!--
-pyenv puts shims on your PATH and picks the version per folder. The classic.
-uv, from Astral, installs Python in seconds and also handles virtual environments and packages. The fast one.
-mise does the same idea for Python, Node, Go and more, so it can replace nvm and pyenv together.
-All three write a file into the project, .python-version or mise.toml. The version follows you into the folder.
-Powerlevel10k's pyenv and virtualenv segments show you which one is active.
--->
-
----
-
-# Live · Python versions
+# Live · Measure it
 
 <div class="cue">
 
-`which python` · `uv python list` · `uv python pin 3.12` · `python --version`
+`time zsh -i -c exit` · `exec zsh`
 
 </div>
 
 <Terminal />
 
-<Link to="backup-python" class="backup-link">backup ↪</Link>
+<Link to="backup-slow" class="backup-link">backup ↪</Link>
 
 <!--
-1. "which python": which one am I even running?
-2. "uv python list": every Python on this machine, and the ones uv can install.
-3. "uv python pin 3.12": writes .python-version in this folder.
-4. Look at the prompt: the Python version changed. "python --version" agrees.
-Needs uv installed (README). If it isn't, use pyenv: "pyenv versions", "pyenv local 3.12".
+1. "time zsh -i -c exit": how long my shell takes to start.
+2. Compare with a machine that loads nvm the slow way, if I have the number from before.
+3. "exec zsh" restarts the shell in place, you see the instant prompt.
 -->
 
 ---
-layout: section
+layout: center
 ---
 
-# 06 · Bonus round
+<div class="text-center">
+  <div class="hero-emoji">🦜</div>
+  <h1>Bonus</h1>
+</div>
+
+<!--
+Remember the parrot from the start? Here's the surprise.
+First, a few tools that live inside the terminal. Not the shell, not the terminal app. Just great commands.
+-->
 
 ---
 
@@ -487,19 +420,29 @@ Drop-in upgrades: install them, alias the old names, done.
 
 ---
 
-# This talk is Markdown
+# <mdi-dog-side class="title-icon" /> k9s
 
-<div class="tiles">
-  <Tile label="Markdown"><logos-markdown /></Tile>
-  <Tile label="Slidev"><logos-slidev /></Tile>
-  <Tile label="A real terminal"><mdi-console /></Tile>
-</div>
+<img src="/images/k9s.png" class="mt-4 mx-auto w-4/5 rounded-lg" />
 
 <!--
-Every slide you saw is one Markdown file, built with Slidev.
-The terminal is a small Vue component connected to my own shell.
-It only works when I run the deck on my laptop. The public site shows a note instead.
-My speaker notes are in Slidev's presenter view on my screen.
+k9s is like htop for Kubernetes. Watch the cluster live, act with single keys.
+":pods" jumps to pods, "/" filters, "l" shows logs, "s" opens a shell, "?" shows every key.
+A red skin for production is the single best k9s setting.
+-->
+
+---
+class: code-slide
+---
+
+# <logos-uv class="title-icon" /> uv
+
+```bash
+uv python pin 3.12
+```
+
+<!--
+One project needs Python 3.11, another 3.13. uv, from Astral, installs Python in seconds and pins the version per folder.
+This writes .python-version, and the version follows you into the folder. pyenv and mise do the same, they're in the README.
 -->
 
 ---
@@ -513,7 +456,7 @@ layout: center
 </div>
 
 <!--
-Terminals, Oh My Zsh and the plugins, Powerlevel10k and the font, k9s, pyenv, uv, mise and the modern CLI tools. All in one README.
+Terminals, Oh My Zsh and the plugins, Powerlevel10k and the font, the slow-terminal fixes, and the bonus tools. All in one README.
 If you want to run this deck yourself, the link at the bottom of the README explains how.
 -->
 
@@ -523,7 +466,7 @@ If you want to run this deck yourself, the link at the bottom of the README expl
 
 <div class="cue">
 
-`curl parrot.live` · `curl ascii.live/donut` · `curl ascii.live/nyan` · `curl ascii.live/matrix`
+`curl parrot.live` · `curl ascii.live/donut` · `curl ascii.live/nyan`
 
 </div>
 
@@ -533,6 +476,7 @@ If you want to run this deck yourself, the link at the bottom of the README expl
 The dancing parrot from the original talk. ctrl-c stops the party.
 ascii.live is the follow-up from the same author: over 90 curl animations in one place.
 Swap the name at the end: donut, nyan, matrix, dino, rocket. And yes, "rick" does exactly what you think.
+If there's no internet, just tell them the parrot is shy.
 -->
 
 ---
@@ -579,13 +523,6 @@ $ npm run build⇥⇥   →  build  build:client  build:server
 
 <Link to="backup-aliases" class="backup-link">next backup ↪</Link>
 
-<!--
-Case-insensitive: "dir" finds Directory1.
-Matches from the middle of the name: "Cats" finds awesomeCats.
-Two Tabs open a menu you move through with the arrows.
-npm run Tab Tab lists the scripts from package.json.
--->
-
 ---
 routeAlias: backup-aliases
 ---
@@ -611,10 +548,6 @@ npmt      # npm test
 ```
 
 <Link to="backup-must-haves" class="backup-link">next backup ↪</Link>
-
-<!--
-"als" lists every alias you have.
--->
 
 ---
 routeAlias: backup-must-haves
@@ -662,10 +595,6 @@ plugins=(git npm kubectl sudo z
 source $ZSH/oh-my-zsh.sh
 ```
 
-<!--
-zsh-syntax-highlighting should be the last plugin in the list.
--->
-
 ---
 routeAlias: backup-prompt
 ---
@@ -684,32 +613,37 @@ typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
 typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|k9s'
 ```
 
-<Link to="backup-python" class="backup-link">next backup ↪</Link>
+<Link to="backup-slow" class="backup-link">next backup ↪</Link>
 
 <!--
 The wizard writes everything to ~/.p10k.zsh. You can edit it by hand.
 My favorite: the Kubernetes context appears only when you're about to run kubectl, helm or k9s.
-So you always know which cluster you're about to touch, without the noise the rest of the time.
 The prompt image earlier in the deck shows what it looks like.
 -->
 
 ---
-routeAlias: backup-python
+routeAlias: backup-slow
 ---
 
-# Backup · Python versions
+# Backup · A faster ~/.zshrc
 
 <BackLink />
 
-```bash {1-2|4|5-6}
-$ which python        # which one am I running?
-$ uv python list      # every Python here, and the ones uv can install
+```bash {1-4|6-7|9-11}
+# Instant prompt: keep this at the very top
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
 
-$ uv python pin 3.12  # writes .python-version in this folder
-$ python --version
-Python 3.12.x
+# Load nvm only when you first type node, npm or nvm
+zstyle ':omz:plugins:nvm' lazy yes
+
+# Only the plugins you use
+plugins=(git nvm sudo z zsh-autosuggestions zsh-syntax-highlighting)
+source $ZSH/oh-my-zsh.sh
 ```
 
 <!--
-The folder decides the version. pyenv: "pyenv versions", "pyenv local 3.12". mise: "mise use python@3.12".
+p10k configure writes the instant prompt block for you. This is what it looks like.
+Measure again with "time zsh -i -c exit" after each change.
 -->

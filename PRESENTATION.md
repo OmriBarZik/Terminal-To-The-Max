@@ -33,7 +33,7 @@ The deck opens at http://localhost:3030.
 
 ## The live terminal
 
-The live slides (Autocomplete, Aliases, The two must-haves, The prompt, Python versions, and the bonus slide) each hold a real terminal.
+The live slides (Autocomplete, Aliases, The two must-haves, The prompt, Measure it, and the parrot slide) each hold a real terminal.
 
 - It only runs with `npm run dev`. On the published site it shows a short note instead.
 - If it fails on the day, each live slide has a small **backup ↪** link in its bottom corner. It jumps to a backup slide at the end of the deck with the same commands as code. Press `g` and type `backup` to jump there by hand.
@@ -61,8 +61,8 @@ The script for each demo slide is in that slide's speaker notes:
 2. **Aliases:** `..`, `...`, `-`, `z awes`, then `gst`, `gcb`, `gcmsg`, `glol`, `npmst`, `npmt`.
 3. **The two must-haves:** autosuggestions (right arrow accepts), syntax highlighting (`gti` red, `git` green), and sudo with `Esc` `Esc`.
 4. **The prompt:** `git checkout feature/cats`, `sleep 3`, `false`, then type `kubectl ` without Enter to show the cluster.
-5. **Python versions:** `which python`, `uv python list`, `uv python pin 3.12`, `python --version` (needs uv).
-6. **Bonus:** `curl parrot.live`, then `curl ascii.live/donut`, `ascii.live/nyan` and `ascii.live/matrix`. Press `Ctrl+C` to stop each one.
+5. **Measure it:** `time zsh -i -c exit`, then `exec zsh` to show the instant prompt.
+6. **Bonus:** `curl parrot.live`, then `curl ascii.live/donut` and `ascii.live/nyan`. Press `Ctrl+C` to stop each one.
 
 ## Publishing to GitHub Pages
 

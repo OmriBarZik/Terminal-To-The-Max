@@ -257,6 +257,28 @@ z awes     # (z plugin) jump to the folder you visit most that matches
 als        # (aliases plugin) list every alias you have
 ```
 
+## Is your terminal slow?
+
+Measure how long a new shell takes to start:
+
+```bash
+time zsh -i -c exit
+```
+
+Find what's slow with zsh's built-in profiler. Add `zmodload zsh/zprof` as the first line of `~/.zshrc` and `zprof` as the last line, open a new tab, and read the table. Remove both lines when you're done.
+
+The usual causes are nvm, compinit and too many plugins. Two fixes go a long way:
+
+```bash
+# before Oh My Zsh loads: load nvm only when you first type node, npm or nvm
+zstyle ':omz:plugins:nvm' lazy yes
+
+# in ~/.p10k.zsh: draw the prompt before everything else finishes loading
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+```
+
+Use Oh My Zsh's `nvm` plugin instead of sourcing nvm's own script, and remove plugins you don't use.
+
 ## k9s
 
 A full-screen terminal UI for Kubernetes.

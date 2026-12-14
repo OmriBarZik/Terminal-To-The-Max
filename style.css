@@ -136,3 +136,35 @@
 .tiles.compact .tile-icon { font-size: 2.4rem; }
 .tiles.compact .tile-label { font-size: 1.1rem; }
 .tiles.compact .tile-sub { font-size: 0.85rem; }
+
+/* Agenda: the parrot that hints at the bonus */
+.parrot-hint {
+  position: absolute;
+  right: 2.2rem;
+  bottom: 1.6rem;
+  font-size: 1.6rem;
+  opacity: 0.7;
+}
+.parrot-hint sup { color: var(--ttm-peach); font-size: 0.9rem; }
+
+/* One big number over a line of code */
+.big-number {
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ttm-green);
+  text-align: center;
+  margin: 2.5rem 0 2rem;
+}
+
+/* Big logo and big emoji */
+.hero-logo { font-size: 10rem; margin-bottom: 1.5rem; }
+.hero-emoji { font-size: 7rem; line-height: 1; }
+
+/* Code on its own slide: bigger and centered */
+.slidev-layout .slidev-code-wrapper { max-width: 100%; }
+
+/* Slides that are a title plus one or two lines of code */
+.code-slide .slidev-code-wrapper { margin: 4.5rem auto 0; width: fit-content; max-width: 100%; }
+.code-slide .big-number + .slidev-code-wrapper { margin-top: 0; }
+.code-slide pre.shiki { font-size: 1.7rem !important; line-height: 1.7 !important; padding: 1.2rem 1.8rem !important; }
