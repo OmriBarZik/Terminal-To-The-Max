@@ -184,7 +184,8 @@ git: "gst" is status. "gcb demo" creates a branch. "gcmsg 'message'" commits. "g
 "ggp" and "ggl" push and pull the current branch. Don't run them here, there's no remote.
 npm: "npmst" runs npm start, "npmt" runs npm test.
 "als" lists every alias.
-Then show a suffix alias: "alias -s json=code", then type "package.json" and Enter. It opens in VS Code. The backup has it.
+Then show a suffix alias: "alias -s json=code", then type "package.json" and Enter. It opens in VS Code.
+And a global alias: "alias -g G='| grep'", then "ls G Dir". The backups have both.
 -->
 
 ---
@@ -589,12 +590,33 @@ alias -s json=code
 package.json        # opens in VS Code
 ```
 
-<Link to="backup-zshrc" class="backup-link">next backup ↪</Link>
+<Link to="backup-global" class="backup-link">next backup ↪</Link>
 
 <!--
 A suffix alias ties a file extension to a program. Type just the file name and press Enter, zsh opens it with that program.
 Works for any extension: alias -s md=code, alias -s log=less.
 Needs the "code" command on your PATH (VS Code: Shell Command: Install 'code' command in PATH).
+-->
+
+---
+routeAlias: backup-global
+class: code-slide
+---
+
+# Backup · Global aliases
+
+<BackLink />
+
+```bash
+alias -g G='| grep'
+ls G cats           # ls | grep cats
+```
+
+<Link to="backup-zshrc" class="backup-link">next backup ↪</Link>
+
+<!--
+A normal alias only works as the first word of a command. A global alias works anywhere on the line.
+G expands to "| grep", so "ls G cats" runs "ls | grep cats". Others people like: L for "| less", NE for "2>/dev/null".
 -->
 
 ---
