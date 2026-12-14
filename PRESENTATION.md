@@ -68,13 +68,20 @@ The script for each demo slide is in that slide's speaker notes:
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the deck and publishes it to:
 
-https://omribarzik.github.io/Terminal-To-The-Max/
+https://terminal-to-the-max.omribarzik.com/
 
 To turn it on the first time:
 
 1. Open the repo's **Settings > Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. Open the **Actions** tab and re-run the latest "Deploy slides to GitHub Pages" run (or push any change).
+
+The custom domain needs two more settings:
+
+1. **Cloudflare:** a `CNAME` record from `terminal-to-the-max` to `omribarzik.github.io`, set to **DNS only** (grey cloud).
+2. **GitHub:** in **Settings > Pages**, type `terminal-to-the-max.omribarzik.com` under **Custom domain**, save, then tick **Enforce HTTPS** once GitHub offers it.
+
+The deck is built for the root of that domain (`npm run build`). To host it under a path instead, build with `npx slidev build --base /some-path/`.
 
 GitHub Pages on a private repo needs a paid plan (Pro, Team or Enterprise). On a free plan the repo has to be public. Either way, the published site itself is public.
 

@@ -352,5 +352,5 @@ The full list of [ascii.live](https://github.com/hugomd/ascii-live) animations i
 ## Presenting this talk
 
 The talk is a [Slidev](https://sli.dev) deck with a real terminal inside the demo slides when you run it locally.
-The slides are online at https://omribarzik.github.io/Terminal-To-The-Max/.
+The slides are online at https://terminal-to-the-max.omribarzik.com/.
 How to run it, present it and set up the live demo: [PRESENTATION.md](PRESENTATION.md).
