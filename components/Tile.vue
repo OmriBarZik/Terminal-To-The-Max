@@ -24,18 +24,16 @@ defineProps<{
   text-align: center;
 }
 .tile-icon {
-  font-size: 3.6rem;
+  font-size: 5rem;
   line-height: 1;
   color: var(--ttm-mauve);
 }
 .tile-label {
-  font-size: 1.25rem;
   font-weight: 700;
   color: var(--ttm-text);
 }
 .tile-sub {
   font-family: 'Fira Code', monospace;
-  font-size: 0.85rem;
   color: var(--ttm-sub);
 }
 </style>

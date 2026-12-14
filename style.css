@@ -60,9 +60,14 @@
 .tiles {
   display: grid;
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
-  gap: 2.2rem 1.5rem;
-  margin-top: 2.6rem;
+  gap: 3rem 1.5rem;
+  align-content: center;
+  min-height: 340px;
+  margin-top: 1rem;
 }
+.tiles .tile-icon { font-size: 5rem; }
+.tiles .tile-label { font-size: 1.5rem; }
+.tiles .tile-sub { font-size: 1rem; }
 .tiles.cols-2 { --cols: 2; }
 .tiles.cols-4 { --cols: 4; }
 
@@ -108,3 +113,26 @@
   border: none !important;
 }
 .backup-link:hover { opacity: 1; }
+
+/* Back link on backup slides, bottom left */
+.back-link {
+  position: absolute;
+  left: 1.4rem;
+  bottom: 1rem;
+  font-size: 0.75rem;
+  color: var(--ttm-sub) !important;
+  opacity: 0.55;
+  text-decoration: none !important;
+  border: none !important;
+}
+.back-link:hover { opacity: 1; }
+
+/* Bigger code on the backup slides */
+.slidev-layout .slidev-code-wrapper pre,
+.slidev-layout pre.shiki { font-size: 1.05rem !important; line-height: 1.6 !important; }
+
+/* Small tiles above a live terminal */
+.tiles.compact { min-height: 0; margin: 0.4rem 0 0.8rem; gap: 1rem; }
+.tiles.compact .tile-icon { font-size: 2.4rem; }
+.tiles.compact .tile-label { font-size: 1.1rem; }
+.tiles.compact .tile-sub { font-size: 0.85rem; }

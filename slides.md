@@ -244,7 +244,7 @@ npm: "npmst" runs npm start, "npmt" runs npm test.
 
 # Live · The two must-haves
 
-<div class="tiles cols-2" style="margin-top: 0.6rem">
+<div class="tiles cols-2 compact">
   <Tile label="autosuggestions" sub="→ accepts"><mdi-auto-fix /></Tile>
   <Tile label="syntax highlighting" sub="gti ✗   git ✓"><mdi-palette /></Tile>
 </div>
@@ -564,6 +564,8 @@ routeAlias: backup-autocomplete
 
 # Backup · Autocomplete
 
+<BackLink />
+
 ```bash {1|2|3-5|6-8}
 $ cd dir⇥            →  cd Directory1/
 $ cd Cats⇥           →  cd awesomeCats/
@@ -589,6 +591,8 @@ routeAlias: backup-aliases
 ---
 
 # Backup · Aliases
+
+<BackLink />
 
 ```bash {1-4|6-10|12-13}
 ..        # cd ..
@@ -618,6 +622,8 @@ routeAlias: backup-must-haves
 
 # Backup · The two must-haves
 
+<BackLink />
+
 ```bash {1-3|5-7|9-12}
 # zsh-autosuggestions: grey text from your history
 $ npm r█un build:client
@@ -641,6 +647,8 @@ routeAlias: backup-zshrc
 
 # Backup · Install the plugins
 
+<BackLink />
+
 ```bash {1-4|6-10}
 git clone https://github.com/zsh-users/zsh-autosuggestions \
   ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
@@ -663,6 +671,8 @@ routeAlias: backup-prompt
 ---
 
 # Backup · The prompt config
+
+<BackLink />
 
 ```bash {1-4|6-7} {lines:true}
 # ~/.p10k.zsh
@@ -688,6 +698,8 @@ routeAlias: backup-python
 ---
 
 # Backup · Python versions
+
+<BackLink />
 
 ```bash {1-2|4|5-6}
 $ which python        # which one am I running?
