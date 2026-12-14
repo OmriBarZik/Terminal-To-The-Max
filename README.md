@@ -351,5 +351,6 @@ The full list of [ascii.live](https://github.com/hugomd/ascii-live) animations i
 
 ## Presenting this talk
 
-The talk runs in the terminal with presenterm. How to run it, show images in Warp and
-set up the live demo: [PRESENTATION.md](PRESENTATION.md).
+The talk is a [Slidev](https://sli.dev) deck with a real terminal inside the demo slides when you run it locally.
+The slides are online at https://omribarzik.github.io/terminal-to-the-max/.
+How to run it, present it and set up the live demo: [PRESENTATION.md](PRESENTATION.md).

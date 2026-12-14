@@ -1,92 +1,88 @@
 # Presenting Terminal To The Max
 
-How to run this deck, show its images in Warp and prepare the live demo.
-The tools themselves are in the [README](README.md).
+The talk is a [Slidev](https://sli.dev) deck. When you present it from your own computer, a few slides hold a real, working terminal, so the live demo happens inside the slides.
 
-## Repository layout
+## What's in this repo
 
-```
-.
-├── talk.md            # the presentation (37 slides, speaker notes inside)
-├── config.yaml        # presenterm settings: image protocol, transitions, speaker notes
-├── images/            # slide images
-├── demo/
-│   └── setup.sh       # builds the playground folder for the live demo
-├── tools/
-│   └── make_images.py # regenerates the images (Python + Pillow)
-├── README.md          # the tools from the talk, with install steps
-└── PRESENTATION.md    # this file
-```
+| Path | What it is |
+| --- | --- |
+| `slides.md` | The whole deck, with speaker notes in the HTML comments |
+| `components/Terminal.vue` | The live terminal shown on the demo slides |
+| `vite.config.ts` | Connects that terminal to a real shell on your machine (dev server only) |
+| `style.css` | Catppuccin Mocha colors and the Fira Code font |
+| `public/images/` | The slide images |
+| `tools/make_images.py` | Draws the slide images |
+| `demo/setup.sh` | Builds the `~/ttm-demo` folder used in the live demo |
+| `.github/workflows/deploy.yml` | Builds the deck and publishes it to GitHub Pages |
 
-## Run the presentation
+## Running it
 
-```bash
-brew install presenterm
-
-presenterm -c config.yaml talk.md      # while editing: reloads on every save
-presenterm -c config.yaml -p talk.md   # on stage: presentation mode
-```
-
-Speaker notes in a second terminal window:
+You need Node 22.22 or newer.
 
 ```bash
-presenterm -c config.yaml -l talk.md
+npm install
+npm run dev
 ```
 
-Keys: arrows or space to move, `gg` first slide, `G` last slide, `ctrl+c` to quit.
+The deck opens at http://localhost:3030.
 
-Check that nothing is cut off at your font size (it passes at 100 × 30 and larger):
+- **Presenter view:** http://localhost:3030/presenter shows your notes, the next slide and a timer. Put it on your laptop and the deck on the projector.
+- **Keys:** arrows or space to move, `o` for the slide overview, `f` for full screen, `d` for dark mode.
+- **PDF:** `npm run export` writes a PDF of the slides (it installs a headless browser the first time).
+
+## The live terminal
+
+The demo slides (Autocomplete, Aliases, The two must-haves, and the bonus slide) each hold a real terminal.
+
+- It only runs with `npm run dev`. On the published site it shows a short note instead.
+- Click inside it to type. Click outside it to get your arrow keys back for the slides.
+- All demo slides share one shell, so a `cd` on one slide carries over to the next. The presenter view and the projector window show the same shell.
+- It starts a login shell (`$SHELL -l`), so your Oh My Zsh, plugins and Powerlevel10k load as usual.
+- It starts in `~/ttm-demo`. Use the `cwd` prop to change that, for example `<Terminal id="bonus" cwd="~" />`. If the folder is missing, it starts in your home folder.
+- Install a Nerd Font (FiraCode Nerd Font) so the prompt icons draw properly.
+- It uses [node-pty](https://github.com/microsoft/node-pty), which `npm install` builds for your machine. If that build fails, the deck still runs and the terminal says it couldn't start.
+- It only accepts connections from your own machine (localhost, same origin), so nobody on the venue Wi-Fi can type into your shell.
+
+## The live demo
+
+Build the demo folder once before the talk:
 
 ```bash
-presenterm -c config.yaml --validate-overflows talk.md
+bash demo/setup.sh
 ```
 
-### Showing images in Warp
+It creates `~/ttm-demo` with a few folders, a `package.json` full of scripts and a git repo with a `feature/cats` branch. It refuses to run if the folder already exists and isn't empty.
 
-Warp draws images with the iTerm2 image protocol and the Kitty graphics protocol
-(both since March 2025). There is no setting to turn on.
+The script for each demo slide is in that slide's speaker notes:
 
-1. Update Warp to a recent build.
-2. `config.yaml` forces `image_protocol: iterm2`. If images don't show, change it to
-   `kitty-remote`. Avoid `kitty-local`: it sends images as files, which Warp doesn't read yet.
-3. Don't run it inside tmux, or turn on `set -g allow-passthrough on`.
-4. Set the font to **FiraCode Nerd Font** and turn on **Show ligatures in terminal**
-   (Settings > Appearance > Text). Install steps are in the [README](README.md#1-install-a-nerd-font-fira-code).
-5. Go full screen (`ctrl+cmd+F`) and set the font size, then run the overflow check above.
+1. **Autocomplete:** `cd dir` Tab, `cd Cats` Tab, `cd awes` Tab Tab, `npm run` Tab Tab.
+2. **Aliases:** `..`, `...`, `-`, `z awes`, then `gst`, `gcb`, `gcmsg`, `glol`, `npmst`, `npmt`.
+3. **The two must-haves:** autosuggestions (right arrow accepts), syntax highlighting (`gti` red, `git` green), and sudo with `Esc` `Esc`.
+4. **Bonus:** `curl parrot.live`, then `curl ascii.live/donut`, `ascii.live/nyan` and `ascii.live/matrix`. Press `Ctrl+C` to stop each one.
 
-In iTerm2, Ghostty and Kitty, the default `auto` protocol should work, so you can remove
-the `image_protocol` line there.
+## Publishing to GitHub Pages
 
-### Regenerate the images
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the deck and publishes it to:
 
-The images use Fira Code. The script finds FiraCode Nerd Font in `~/Library/Fonts` after
-`brew install --cask font-fira-code-nerd-font`, or a folder you point to with `FIRA_CODE_DIR`.
+https://omribarzik.github.io/terminal-to-the-max/
+
+To turn it on the first time:
+
+1. Open the repo's **Settings > Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and re-run the latest "Deploy slides to GitHub Pages" run (or push any change).
+
+GitHub Pages on a private repo needs a paid plan (Pro, Team or Enterprise). On a free plan the repo has to be public. Either way, the published site itself is public.
+
+You can also run the workflow by hand from the Actions tab (it has a "Run workflow" button).
+
+## Regenerating the images
+
+The slide images are drawn by a script with Pillow and Fira Code:
 
 ```bash
 pip install pillow
-python3 tools/make_images.py images
+python3 tools/make_images.py public/images
 ```
 
-## Live demo
-
-The Oh My Zsh part of the talk is live. The slides are cue cards, and the full script is in the
-speaker notes. Before the talk, build the playground (it only creates a new folder):
-
-```bash
-bash demo/setup.sh        # creates ~/ttm-demo
-cd ~/ttm-demo
-```
-
-It holds the three folders and the `package.json` from the [AutoComplete](README.md#autocomplete) and
-[npm](README.md#npm) examples, plus a small git history for `gst` and `glol`.
-
-What to show, in order:
-
-1. **Autocomplete**: `cd dir⇥`, `cd Cats⇥`, `cd awes⇥⇥`, `npm run ⇥⇥`, `npm run build⇥⇥`
-2. **Aliases**: `..`, `...`, `-`, `2`, `l`, `ll`, `z awes`, then `gst`, `gcb demo`, `gcmsg`, `glol`, `npmst`, `npmt`
-3. **zsh-autosuggestions**: type the start of an earlier command, press `→` to accept the grey text
-4. **zsh-syntax-highlighting**: type `gti` (red), fix it to `git` (green)
-5. **sudo**: run a command that fails, press `Esc` twice
-
-Run step 1 and 2 once before the talk, so `z` and the autosuggestions have history to use.
-`ggp` and `ggl` need a remote, so only mention them.
+It looks for Fira Code in your fonts folders. Set `FIRA_CODE_DIR` to a folder of Fira Code `.ttf` files if it can't find them.

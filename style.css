@@ -1,0 +1,57 @@
+/* Catppuccin Mocha colors for the whole deck */
+:root {
+  --ttm-base: #1e1e2e;
+  --ttm-crust: #11111b;
+  --ttm-text: #cdd6f4;
+  --ttm-sub: #a6adc8;
+  --ttm-mauve: #cba6f7;
+  --ttm-green: #a6e3a1;
+  --ttm-blue: #89b4fa;
+  --ttm-peach: #fab387;
+  --ttm-surface: #313244;
+}
+
+.slidev-layout {
+  background: var(--ttm-crust);
+  color: var(--ttm-text);
+}
+
+.slidev-layout h1 {
+  color: var(--ttm-mauve);
+  font-weight: 800;
+}
+
+.slidev-layout h3 {
+  color: var(--ttm-blue);
+}
+
+.slidev-layout strong,
+.slidev-layout b {
+  color: var(--ttm-green);
+}
+
+.slidev-layout.section h1 {
+  color: var(--ttm-text);
+  font-size: 3.2rem;
+}
+
+.slidev-layout blockquote {
+  border-left-color: var(--ttm-peach);
+  background: var(--ttm-surface);
+  color: var(--ttm-sub);
+}
+
+/* Image slides: keep the dark edges around the picture */
+.slidev-layout.image {
+  background-color: var(--ttm-crust) !important;
+}
+
+/* The one-line cue above a live terminal */
+.cue {
+  margin: 0.4rem 0 0.9rem;
+  font-size: 0.95rem;
+  color: var(--ttm-sub);
+}
+.cue p {
+  margin: 0;
+}

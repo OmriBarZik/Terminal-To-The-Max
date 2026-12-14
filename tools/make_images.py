@@ -163,8 +163,8 @@ save(im, "python-versions.png")
 
 # 6 images-in-terminal / protocols
 im, d = canvas(1600, 800)
-d.text((100, 60), "This slide is a PNG.", font=f("ExtraBold", 76), fill=C["text"])
-d.text((100, 160), "Your terminal just drew it with an image protocol.", font=f("Medium", 38), fill=C["sub"])
+d.text((100, 60), "Terminals draw images too", font=f("ExtraBold", 76), fill=C["text"])
+d.text((100, 160), "Three protocols send a picture through plain text.", font=f("Medium", 38), fill=C["sub"])
 rows = [("iTerm2 inline images", "OSC 1337", "iTerm2, Warp", C["green"]),
         ("Kitty graphics", "APC _G", "Kitty, Ghostty, Warp, iTerm2", C["mauve"]),
         ("Sixel", "DCS q", "the old-school one (foot, WezTerm…)", C["peach"])]
